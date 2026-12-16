@@ -11,7 +11,7 @@ from PIL import ImageFont
 
 from ..pill import PillFrame, pill_label
 from ..windows import reference_pill
-from ..windows.anchor import overlaps, pill_box, pill_width
+from ..windows.anchor import field_ok, overlaps, pill_box, pill_width
 
 
 @dataclass(frozen=True)
@@ -264,21 +264,25 @@ class NativeDesktop:
         return None
 
     def _capture_geometry(self, focus):
+        self._foreground = self._element_rect(focus.window)
         self._caret = self._caret_rect(focus.element)
         field = self._element_rect(focus.element) if focus.editability == "editable" or self._caret else None
+        if field is not None and not field_ok(field, self._foreground, None)[0]:
+            field = None
         self._anchor = field or self._caret
         return self._anchor is not None
 
     def anchor(self, focus):
         self._anchor = None
         self._caret = None
-        self._foreground = self._element_rect(focus.window) if focus else None
+        self._foreground = None
         self._pointer = self.appkit.NSEvent.mouseLocation()
         self._take_lines = 1
         self._take_focus = None
         self._anchor_valid = True
         self._refresh_at = monotonic() + 0.25
         if focus is None or focus.element is None or focus.editability == "blocked":
+            self._foreground = self._element_rect(focus.window) if focus else None
             return False
         if not self._capture_geometry(focus):
             return False

@@ -305,12 +305,14 @@ def test_first_listening_frame_paints_after_focus_capture():
     assert desktop.messages == [("show", ""), ("hide",)]
 
 
-@pytest.mark.parametrize("field, expected_y", [
-    ((120, 300, 560, 475), 238),
-    ((120, 40, 560, 175), 181),
-    ((120, 40, 560, 875), None),
+@pytest.mark.parametrize("field, caret, expected", [
+    ((120, 300, 560, 475), (230, 408, 231, 426), (112, 238, 456, 56)),
+    ((120, 45, 560, 175), (230, 115, 231, 133), (112, 181, 456, 56)),
+    ((120, 45, 560, 875), (230, 115, 231, 133), None),
+    ((104, 45, 1100, 850), (230, 408, 231, 426), (222, 346, 376, 56)),
+    ((100, 45, 1100, 900), None, (340, 702, 520, 56)),
 ])
-def test_mac_layout_matches_windows_and_protects_whole_field(field, expected_y):
+def test_mac_layout_matches_windows_and_protects_whole_field(field, caret, expected):
     from types import SimpleNamespace
 
     from awake_voice.typer.macos._native import NativeDesktop, _font
@@ -321,25 +323,27 @@ def test_mac_layout_matches_windows_and_protects_whole_field(field, expected_y):
                                size=SimpleNamespace(width=1440, height=900))
     screen = SimpleNamespace(frame=lambda: geometry, visibleFrame=lambda: geometry,
                              backingScaleFactor=lambda: 1)
+    window = (100, 45, 1100, 900)
     native = object.__new__(NativeDesktop)
     native.appkit = SimpleNamespace(
         NSScreen=SimpleNamespace(screens=lambda: [screen], mainScreen=lambda: screen),
+        NSEvent=SimpleNamespace(mouseLocation=lambda: (0, 0)),
         NSMakePoint=lambda x, y: (x, y), NSPointInRect=lambda point, rect: True,
         NSMakeRect=lambda x, y, w, h: (x, y, w, h),
     )
-    native._anchor = field
-    native._caret = (230, 115 if field[1] == 40 else 408, 231, 133 if field[1] == 40 else 426)
-    native._foreground = None
-    native._take_lines = 1
+    native._element_rect = {"window": window, "editor": field}.get
+    native._caret_rect = lambda element: caret
+    native.anchor(Focus(42, "window", "editor", "editable"))
     frame = PillFrame("live", "synthetic words", 3)
     layout = native._layout(frame)
-    if expected_y is None:
+    if expected is None:
         assert layout is None
         return
     rect, picture = layout
-    assert rect == (112, 900 - expected_y - 56, 456, 56)
+    x, y, width, height = expected
+    assert rect == (x, 900 - y - height, width, height)
     reference = reference_pill.render("live", frame.text, actions=("cancel",),
-                                      width=456, elapsed_s=3, font=_font)
+                                      width=width, elapsed_s=3, font=_font)
     assert picture.tobytes() == reference.tobytes()
 
 
