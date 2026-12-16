@@ -1,5 +1,7 @@
 # Awake Voice
 
+[Tiếng Việt](#tiếng-việt)
+
 Hold F2 to dictate, watch the live preview, then release F2 to insert the
 final text into the original field. If the field moves or cannot accept text,
 Awake Voice keeps the result in memory by default. Press the dictation key
@@ -602,3 +604,63 @@ reported by PortAudio. Awake Voice resolves the route again on each take.
 
 Awake Voice is released under the [MIT License](LICENSE). The synthetic WAV
 fixture and Flite notices are documented in the [fixture directory](src/awake_voice/fixtures/README.md).
+
+## Tiếng Việt
+
+### Giới thiệu
+
+Trên Windows hoặc macOS, chọn một ô nhập trong ứng dụng bất kỳ, giữ **F2**
+và nói. Chữ hiện theo thời gian thực trên thanh nhỏ ngay phía trên ô khi
+đủ chỗ. Thả phím để gõ chữ vào ô đang chọn.
+
+Awake Voice dùng Antigravity CLI với tài khoản Google cá nhân của bạn
+(18 tuổi trở lên). Nên dùng tài khoản phụ do bạn sở hữu. Awake Voice chưa
+kiểm thử đọc chính tả trên gói miễn phí. Máy Linux có thể chạy bộ nhận
+giọng nói dự phòng qua SSH.
+
+Âm thanh và chữ chỉ truyền giữa thiết bị của bạn và Antigravity, qua máy
+Linux của bạn nếu bật dự phòng. Awake Voice không ghi âm thanh hay chữ
+vào nhật ký và xác minh tiến trình kết nối để chặn chương trình lạ nghe
+luồng âm thanh. Nếu gõ vào ô thất bại, kết quả được giữ trong bộ nhớ.
+Ở chế độ mặc định, bấm lại phím đọc để chép hoặc bấm **Esc** để bỏ.
+
+### Bắt đầu nhanh
+
+1. Trên Windows hoặc macOS có Python 3.11 trở lên, tải wheel, `SHA256SUMS`
+   và `awake-voice-phase1.zip` từ cùng một [bản phát hành mới nhất](https://github.com/AIAwake/awake-voice-cli/releases).
+2. Đối chiếu mã SHA-256 của wheel và ZIP với `SHA256SUMS` rồi giải nén ZIP.
+   Làm theo [lệnh cài cho hệ điều hành của bạn](#install) để tạo môi trường
+   ảo, cài thư viện bằng `--require-hashes` và cài wheel đã kiểm bằng
+   `--no-deps`. Trên Windows, dùng `& $voice` thay cho `awake-voice` ở các
+   bước sau.
+3. Chạy `awake-voice install` để chuẩn bị thư mục làm việc. Cài Antigravity
+   CLI nếu cần, rồi [mở `agy` trong thư mục làm việc của Awake Voice](#sign-in-and-check-the-real-engine).
+   Đăng nhập Google một lần và thoát `agy` khi xong.
+4. Chạy `awake-voice start`, giữ cửa sổ dòng lệnh mở và cấp các
+   [quyền hệ điều hành cần thiết](#run-dictation).
+5. Chọn ô nhập, giữ **F2** để nói rồi thả phím để gõ chữ. Trên macOS,
+   dùng **Fn-F2** nếu F2 điều khiển đa phương tiện.
+
+### Nhờ AI agent cài
+
+Dán đoạn sau vào AI agent lập trình đang chạy trên máy bạn muốn dùng để đọc chính tả.
+
+```text
+Cài Awake Voice trên máy này theo README, dùng bản phát hành mới nhất tại
+https://github.com/AIAwake/awake-voice-cli
+Kiểm tra phần đã cài và dùng lại những thành phần tương thích.
+Chỉ hỏi tôi khi cần đăng nhập Google hoặc cấp quyền hệ điều hành.
+Không đọc hoặc in token. Chạy awake-voice doctor và awake-voice selftest để kiểm tra.
+```
+
+### Linux và web
+
+Bản phát hành này chưa có ứng dụng web hay chế độ dùng máy từ xa làm bộ
+nhận giọng nói chính. Linux chỉ chạy bộ dự phòng qua SSH cho máy Windows
+hoặc macOS. Web và các thiết bị khác chỉ được mô tả trong
+[Beyond this release](#beyond-this-release-reference).
+
+### Lưu ý điều khoản
+
+Hãy đọc [Terms and responsible use](#terms-and-responsible-use) trước khi
+dùng. Awake Voice không bảo đảm Google chấp thuận cách tích hợp này.
