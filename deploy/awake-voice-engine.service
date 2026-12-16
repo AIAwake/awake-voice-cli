@@ -1,0 +1,16 @@
+[Unit]
+Description=Awake Voice headless engine
+
+[Service]
+Type=exec
+Environment=HOME=%h AWAKE_VOICE_STATE_DIR=%h/.local/share/awake-voice-engine/state AWAKE_VOICE_WORKSPACE=%h/.local/share/awake-voice-engine/workspace
+EnvironmentFile=-%h/.local/share/awake-voice-engine/state/engine.env
+UnsetEnvironment=DISPLAY WAYLAND_DISPLAY
+WorkingDirectory=%h/.local/share/awake-voice-engine/workspace
+ExecStart=%h/.local/share/awake-voice-engine/venv/bin/awake-voice start --foreground --engine-only
+UMask=0077
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=default.target

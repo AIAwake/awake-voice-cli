@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "awake-voice"
+description = "Local Antigravity dictation engine and desktop hotkey"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dynamic = ["version"]
+dependencies = [
+    "pyte==0.8.2",
+    "psutil==7.2.2",
+    "cryptography==51.0.1",
+    "pywin32==312; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+desktop = [
+    "Pillow==13.0.0",
+    "sounddevice==0.5.6; sys_platform == 'win32' or sys_platform == 'darwin'",
+    "pyobjc-framework-AVFoundation==13.1; sys_platform == 'darwin'",
+    "pyobjc-framework-Cocoa==13.1; sys_platform == 'darwin'",
+    "pyobjc-framework-Quartz==13.1; sys_platform == 'darwin'",
+    "pyobjc-framework-ApplicationServices==13.1; sys_platform == 'darwin'",
+    "comtypes==1.5.0; sys_platform == 'win32'",
+]
+test = ["pytest==9.2.0", "Pillow==13.0.0"]
+
+[project.scripts]
+awake-voice = "awake_voice.cli:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = {attr = "awake_voice.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["awake_voice*"]
+exclude = ["awake_voice.fixtures*"]
+
+[tool.setuptools.package-data]
+awake_voice = ["fixtures/*.wav", "fixtures/*.md", "fixtures/*.txt", "fixtures/selftest_engine.py"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
