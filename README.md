@@ -9,6 +9,44 @@ sends media keys.
 The Phase 1 CLI runs desktop dictation on Windows and macOS. Linux runs
 the headless Antigravity engine for optional SSH backup.
 
+## Quick start
+
+### Install it yourself
+
+You need Windows or macOS, Python 3.11 or newer, and an eligible personal
+Google account for Antigravity (18+). Use a secondary free account you own
+to keep dictation separate from your main account. Awake Voice has yet to
+verify dictation on the free tier. [Account requirements and availability](#sign-in-and-check-the-real-engine)
+
+1. Download the wheel, `SHA256SUMS`, and `awake-voice-phase1.zip` from the
+   [latest GitHub release](https://github.com/AIAwake/awake-voice-cli/releases).
+   Keep all three from the same release.
+2. Verify the wheel and ZIP against `SHA256SUMS`, then extract the ZIP.
+   Follow the [platform install commands](#install) to create a virtual
+   environment, run `python -m pip install --require-hashes -r requirements-desktop.txt`
+   inside it, then install the verified wheel with `--no-deps`. On Windows,
+   use `& $voice` in place of `awake-voice` in the commands below.
+3. Run `awake-voice install` to prepare your workspace. Install
+   [Antigravity CLI](https://antigravity.google/docs/getting-started/?app=antigravity&tab=cli)
+   if needed, then [open `agy` in the Awake Voice workspace](#sign-in-and-check-the-real-engine)
+   and complete Google sign-in once. Exit `agy` when finished.
+4. Run `awake-voice start` in your desktop session. Keep that terminal open
+   and grant any required [desktop permissions](#run-dictation).
+5. Focus a text field, hold **F2** while speaking, and release it to insert
+   the text. On macOS, use **Fn-F2** if F2 sends a media key.
+
+### Ask a coding agent to install it
+
+Paste this into a coding agent running on the computer where you want to dictate.
+
+```text
+Install Awake Voice on this computer using the latest release and README from
+https://github.com/AIAwake/awake-voice-cli
+Check what's already installed and reuse compatible components.
+Ask me only when I need to sign in to Google or grant OS permissions.
+Never read or print tokens. Finish with awake-voice doctor and awake-voice selftest.
+```
+
 ## How it works
 
 ```text
@@ -461,7 +499,7 @@ Run `awake-voice --version`, `awake-voice doctor --offline` and
 `awake-voice selftest --offline`. If Antigravity is already set up, start the
 engine again and check `doctor --engine-only` and the real-engine selftest.
 
-## AI coding agent setup
+## Testing in a sandbox with an AI agent
 
 Before installing, inventory the target environment. Check the existing Python
 version (3.11+), the selected venv and `awake-voice --version`. Reuse compatible
